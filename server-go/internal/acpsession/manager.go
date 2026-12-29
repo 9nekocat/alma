@@ -108,6 +108,7 @@ type Session struct {
 	agy                       *agySubagents // agy's own, set by Observe
 
 	mu                sync.Mutex
+	terminalOutput    map[[2]string]*terminalTail // ACP session and tool call, including child sessions
 	availableCommands []AvailableCommand
 	currentModelID    string
 	activePrompts     int
@@ -496,6 +497,7 @@ func (m *Manager) hooks(s *Session) TurnHooks {
 			done := s.activePrompts == 0
 			if done {
 				s.baseline = nil
+				s.terminalOutput = nil
 			}
 			s.mu.Unlock()
 			if done {
